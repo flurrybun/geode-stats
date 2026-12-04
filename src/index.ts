@@ -35,10 +35,13 @@ type GDVersion = {
 	android64: string | null;
 };
 
+const pattern = new URLPattern({ pathname: "/:mod" });
+
 export default {
 	async fetch(request): Promise<Response> {
-		const url = new URL(request.url);
-		const modId = url.searchParams.get("id") ?? "ninkaz.editor_utils";
+		const match = pattern.exec(request.url);
+
+		const modId = match?.pathname.groups.mod ?? "geode.node-ids";
 
 		const response = await fetch(`https://api.geode-sdk.org/v1/mods/${modId}`);
 
@@ -58,7 +61,7 @@ export default {
 		const version = mod.versions.at(0);
 
 		if (version === undefined) {
-			throw new Error(`failed to fetch mod info for "${modId}": no versions found`);
+			throw new Error(`failed to fetch mod info for "${mod}": no versions found`);
 		}
 
 		const svg = await render({
