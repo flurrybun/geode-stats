@@ -56,7 +56,12 @@
 				<span>geode-stats</span>
 				<a class="github" href="https://github.com/flurrybun/geode-stats" aria-label="Github Repo"></a>
 			</h1>
-			<p class="grow">beautiful readme header images for geode mods</p>
+			<p class="tagline">beautiful readme header images for geode mods</p>
+		</section>
+
+		<section class="text-block">
+			<p class="tagline2">beautiful readme header images for geode mods</p>
+			<p>a geode-styled header image for your mod's readme.md, up-to-date with the latest stats from the <a href="https://geode-sdk.org/mods">geode index</a>. rendered as an svg that can be embedded on github, gitlab, and codeberg.</p>
 		</section>
 
 		<section>
@@ -69,7 +74,7 @@
 
 		<section>
 			<h2>markdown</h2>
-			<p>put this at the top of your readme file.</p>
+			<p>put this at the top of your readme.md file.</p>
 			<div class="code-row">
 				<pre><code>{code}</code></pre>
 				<button onclick={handleCopy}>
@@ -90,28 +95,32 @@
 		margin: 0;
 		padding: 0;
 		box-sizing: border-box;
+		text-wrap: pretty;
 	}
 
 	input, button {
 		font: inherit;
 	}
 
+	:global(#app) {
+		height: 100%;
+	}
+
+	:global(html) {
+		height: 100%;
+	}
+
 	:global(body) {
 		margin: 0;
-		height: 100dvh;
+		height: 100%;
 		overflow: hidden;
 		background-color: #F6F8FA;
-		/* background-image: url("./assets/background.svg");
-		background-size: 2613px 1729px;
-		background-position: center;
-		background-repeat: no-repeat;
-		background-attachment: fixed; */
 	}
 
 	main {
 		position: relative;
-		width: 1000px;
-		height: 100dvh;
+		width: calc(100% - 40px);
+		height: 100%;
 		/* display: grid;
 		place-items: center; */
 		/* display: flex; */
@@ -122,16 +131,28 @@
 		background-color: white;
 		border-left: 1px solid #D1D9E0;
 		border-right: 1px solid #D1D9E0;
+
+		@media (width >= 640px) {
+			width: 1000px;
+			max-width: 80%;
+		}
 	}
 
 	.content {
-		padding: 3rem;
+		padding: 1rem;
+
+		@media (width >= 640px) {
+			padding: 2rem;
+		}
+		@media (width >= 1024px) {
+			padding: 3rem;
+		}
 	}
 
 	.before {
 		position: absolute;
 		left: 0;
-		transform: translateX(calc(-100% - 20px));
+		transform: translate(calc(-100% - 10px), -280px);
 		width: 864px;
 		height: 1727px;
 		background-image: url("./assets/bg-left.svg");
@@ -139,12 +160,16 @@
 		background-position: center;
 		background-repeat: no-repeat;
 		background-attachment: fixed;
+
+		@media (width >= 640px) {
+			transform: translate(calc(-100% - 20px), -280px);
+		}
 	}
 
 	.after {
 		position: absolute;
 		right: 0;
-		transform: translateX(calc(100% + 20px));
+		transform: translate(calc(100% + 10px), -280px);
 		width: 1000px;
 		height: 1727px;
 		background-image: url("./assets/bg-right.svg");
@@ -152,6 +177,10 @@
 		background-position: center;
 		background-repeat: no-repeat;
 		background-attachment: fixed;
+
+		@media (width >= 640px) {
+			transform: translate(calc(100% + 20px), -280px);
+		}
 	}
 
 	.header {
@@ -159,21 +188,40 @@
 		align-items: baseline;
 		justify-content: space-between;
 		padding-bottom: 10px;
-		/* margin-bottom: 15px; */
 		border-bottom: 1px solid #D1D9E0;
+	}
 
+	.tagline {
+		display: none;
+
+		@media (width >= 768px) {
+			display: block;
+		}
+	}
+
+	.tagline2 {
+		display: block;
+
+		@media (width >= 768px) {
+			display: none;
+		}
 	}
 
 	.github {
 		width: 24px;
 		height: 24px;
 		background-image: url("./assets/github.svg");
+		flex-shrink: 0;
 		/* background-color: #58636E;
 		mask: url("./assets/github.svg") no-repeat center / contain; */
 	}
 
 	.github:hover {
 		opacity: 0.8;
+	}
+
+	.text-block > * + * {
+		margin-top: 16px;
 	}
 
 	h1 {
@@ -236,5 +284,10 @@
 		aspect-ratio: 1280 / 400;
 		object-fit: cover;
 		display: block;
+	}
+
+	a {
+		color: #0066D9;
+		text-underline-offset: 3.2px;
 	}
 </style>
