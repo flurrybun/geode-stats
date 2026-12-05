@@ -3,18 +3,21 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"deploy": "wrangler deploy",
+		"deploy": "pnpm run build:site && wrangler deploy",
+		"build:site": "node -e \"require('fs').rmSync('public/site', { recursive: true, force: true })\" && vite build",
 		"dev": "wrangler dev",
+		"dev:site": "vite",
 		"start": "wrangler dev",
-		"test": "vitest",
 		"cf-typegen": "wrangler types"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-plugin": "^1.4.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/node": "^26.6.11",
 		"sharp": "^0.35.6",
+		"svelte": "^5.60.2",
 		"typescript": "^5.5.2",
-		"vitest": "~5.0.3",
+		"vite": "^8.4.1",
 		"wrangler": "^4.169.1"
 	},
 	"packageManager": "pnpm@12.26.0"

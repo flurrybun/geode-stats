@@ -165,3 +165,8 @@ dist
 .env*
 !.env.example
 .wrangler/
+
+# site build output
+
+public/index.html
+public/site
