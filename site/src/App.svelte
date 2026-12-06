@@ -36,14 +36,34 @@
 			"geode.devtools",
 			"iliashdz.bismuth",
 			"ninkaz.editor_utils",
-			"alphalaneous.tinker"
+			"alphalaneous.tinker",
+			"beat.click-sound",
+			"absolllute.installer",
+			"firee.goldenbest",
+			"hiimjustin000.integrated_demonlist",
+			"hjfod.betteredit",
+			"hjfod.gdshare",
+			"uproxide.happy_textures",
+			"mat.song-preview",
+			"undefined0.editormusic",
+			"alphalaneous.good_grid",
+			"prevter.imageplus",
+			"cvolton.misc_bugfixes",
+			"weebify.restartbtn",
+			"nwo5.sillyedit"
 		];
 
 		return mods[Math.floor(Math.random() * mods.length)];
 	}
 
 	function handleRandom() {
-		modId = getRandomModId();
+		let newModId = "";
+
+		do {
+			newModId = getRandomModId();
+		} while (modId == newModId);
+
+		modId = newModId;
 	}
 </script>
 
