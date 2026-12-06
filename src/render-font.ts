@@ -6,18 +6,7 @@ const useTemplate = `
 <use href="#__ID__" x="__X_POS__" y="__Y_POS__" />
 `;
 
-export async function renderFont(
-	str: string,
-	font: FontData,
-	defs: FontDefs
-): Promise<RenderResult> {
-	await Promise.all(
-		[...new Set(str)].map(async (char) => {
-			const character = font.characters[char];
-			if (character) await defs.register(char, character, font);
-		})
-	);
-
+export function renderFont(str: string, font: FontData, defs: FontDefs): RenderResult {
 	let minYOffset = Infinity;
 	for (const char of new Set(str)) {
 		const character = font.characters[char];
@@ -39,7 +28,7 @@ export async function renderFont(
 		const character = font.characters[char];
 		if (!character) continue;
 
-		const id = await defs.register(char, character, font);
+		const id = defs.register(char, character, font);
 
 		uses.push(
 			useTemplate

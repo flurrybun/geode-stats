@@ -147,7 +147,7 @@ export class Label extends Node {
 	}
 
 	async render(defs: FontDefs): Promise<RenderResult> {
-		const rendered = await renderFont(this.str, this.font, defs);
+		const rendered = renderFont(this.str, this.font, defs);
 
 		const filter = this.color === undefined ? "" : ` filter="url(#${defs.filter(this.color)})"`;
 		const svg = `<g transform="scale(${this.scale})"${filter}>${rendered.svg}</g>`;

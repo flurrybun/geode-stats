@@ -1,5 +1,5 @@
 import { fromNowAbbreviated } from "./date";
-import { bigFontData, goldFontData } from "./font-data";
+import { getFonts } from "./font-data";
 import { Backdrop, Column, Image, Label, Row } from "./node";
 
 export interface RenderInfo {
@@ -13,6 +13,7 @@ export interface RenderInfo {
 }
 
 export async function render(info: RenderInfo) {
+	const { bigFont, goldFont } = await getFonts();
 	const root = new Backdrop(
 		"http://assets/backdrop.webp",
 		1280,
@@ -22,10 +23,10 @@ export async function render(info: RenderInfo) {
 				new Image(info.logoUrl, 117.5, 117.5),
 				new Column([
 					new Row([
-						new Label(truncate(info.name, 30), bigFontData),
-						new Label(info.version, bigFontData, 0.25, [112, 235, 41])
+						new Label(truncate(info.name, 30), bigFont),
+						new Label(info.version, bigFont, 0.25, [112, 235, 41])
 					]),
-					new Label(formatDevelopers(info.developers), goldFontData, 0.33)
+					new Label(formatDevelopers(info.developers), goldFont, 0.33)
 				])
 					.setGap(10)
 					.setAlignment("start")
@@ -34,19 +35,19 @@ export async function render(info: RenderInfo) {
 				[
 					new Row([
 						new Image("http://assets/download.png", 32.1, 32.1),
-						new Label(abbreviateNumber(info.downloads), bigFontData, 0.27)
+						new Label(abbreviateNumber(info.downloads), bigFont, 0.27)
 					]),
 					new Row([
 						new Image("http://assets/recent.png", 34.3, 32.1),
 						new Label(
 							serverTimestampToAgoString(info.lastUpdated) ?? "Unknown",
-							bigFontData,
+							bigFont,
 							0.27
 						)
 					]),
 					new Row([
 						new Image("http://assets/version.png", 35.5, 32.1),
-						new Label(info.gd, bigFontData, 0.27)
+						new Label(info.gd, bigFont, 0.27)
 					])
 				].map((row) => row.setGap(10))
 			).setGap(30)

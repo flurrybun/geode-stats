@@ -1,5 +1,3 @@
-import { env } from "cloudflare:workers";
-import { Buffer } from "node:buffer";
 import { Character, FontData } from "./font-data";
 
 const defTemplate = `
@@ -30,16 +28,21 @@ export class FontDefs {
 	private glyphs = new Map<string, Glyph>();
 	private filters = new Map<string, string>();
 
-	async register(char: string, character: Character, font: FontData): Promise<string> {
+	register(char: string, character: Character, font: FontData): string {
 		const id = `${font.name}-${character.id}`;
 
 		if (this.glyphs.has(id) || character.width <= 0 || character.height <= 0) return id;
+
+		const base64 = font.glyphs[String(character.id)];
+		if (base64 === undefined) {
+			throw new Error(`missing glyph "${char}" (${character.id}) in font "${font.name}"`);
+		}
 
 		this.glyphs.set(id, {
 			id,
 			width: character.width,
 			height: character.height,
-			base64: await getGlyphBase64(char, font)
+			base64
 		});
 
 		return id;
@@ -75,17 +78,4 @@ function createColorFilter(id: string, color: Color): string {
 	return filterTemplate
 		.replace("__ID__", id)
 		.replace("__VALUES__", `${nr} 0 0 0 0   0 ${ng} 0 0 0   0 0 ${nb} 0 0   0 0 0 1 0`);
-}
-
-async function getGlyphBase64(char: string, font: FontData): Promise<string> {
-	const url = `http://assets/${font.name}/${char.codePointAt(0)}.webp`;
-
-	const response = await env.ASSETS.fetch(new Request(url));
-	if (!response.ok) {
-		throw new Error(
-			`failed to fetch image "${url}": ${response.status} ${response.statusText}`
-		);
-	}
-
-	return Buffer.from(await response.arrayBuffer()).toString("base64");
 }
