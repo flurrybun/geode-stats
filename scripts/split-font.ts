@@ -31,8 +31,8 @@ async function buildFont(name: string, fntFile: string): Promise<FontData> {
 		.raw()
 		.toBuffer({ resolveWithObject: true });
 
-	const glyphTasks = Object.entries(characters)
-		.map(([character, info]) => {
+	const glyphTasks = Object.values(characters)
+		.map((info) => {
 			if (!info) return undefined;
 			if (info.width <= 0 || info.height <= 0) return undefined;
 
@@ -69,7 +69,7 @@ function parseFnt(fnt: string) {
 	const kerningPairs: Kerning[] = [];
 
 	lines.forEach((line) => {
-		if (line.startsWith("char ") && line.includes("letter=")) {
+		if (line.startsWith("char ")) {
 			const character = parseCharacterLine(line);
 			characterMap[character.key] = character.value;
 		} else if (line.startsWith("kerning ")) {
@@ -85,7 +85,7 @@ function parseCharacterLine(line: string) {
 	const params = parsePairs(line);
 
 	return {
-		key: params["letter"][1],
+		key: params["id"],
 		value: {
 			id: Number(params["id"]),
 			x: Number(params["x"]),

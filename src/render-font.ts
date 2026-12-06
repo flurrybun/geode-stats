@@ -9,7 +9,7 @@ const useTemplate = `
 export function renderFont(str: string, font: FontData, defs: FontDefs): RenderResult {
 	let minYOffset = Infinity;
 	for (const char of new Set(str)) {
-		const character = font.characters[char];
+		const character = font.characters[String(char.codePointAt(0))];
 		if (character && character.width > 0 && character.height > 0) {
 			minYOffset = Math.min(minYOffset, character.yoffset);
 		}
@@ -25,7 +25,7 @@ export function renderFont(str: string, font: FontData, defs: FontDefs): RenderR
 		const char = str[i];
 		const nextChar = str.at(i + 1);
 
-		const character = font.characters[char];
+		const character = font.characters[String(char.codePointAt(0))];
 		if (!character) continue;
 
 		const id = defs.register(char, character, font);
